@@ -5,7 +5,7 @@ title: Ruobin-Sun | AI for Engineering
 
 # Ruobin-Sun
 
-**Undergraduate Student | Exploring AI for Engineering, Machine Learning, and Scientific Computing**
+**Undergraduate Student &#124; Exploring AI for Engineering, Machine Learning, and Scientific Computing**
 
 Shanghai Jiao Tong University · Global Institute of Future Technology
 

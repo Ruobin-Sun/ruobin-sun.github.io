@@ -1,0 +1,8 @@
+- name: Mathematics
+  topics: Linear algebra · Probability and statistics · Calculus · Optimization
+- name: Computer science
+  topics: Python programming · Data structures and algorithms · Scientific computing
+- name: Artificial intelligence
+  topics: Machine learning fundamentals · Model evaluation · Deep learning fundamentals
+- name: Research preparation
+  topics: Mathematical modeling · Scientific literature reading · Research methodology

@@ -1,0 +1,4 @@
+<section class="section contact" id="contact" aria-labelledby="contact-heading"><div class="wrap split">
+  <div><p class="eyebrow">05 / Contact</p><h2 id="contact-heading">Get in touch</h2></div>
+  <div class="contact-links">{% for channel in site.data.profile.contact %}<a href="{{ channel.url }}"><span class="meta">{{ channel.label }}</span><strong>{{ channel.handle }}</strong></a>{% endfor %}</div>
+</div></section>

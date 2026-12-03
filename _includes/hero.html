@@ -1,0 +1,13 @@
+<section class="hero" id="home" aria-labelledby="name">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-type">
+    <p class="eyebrow"><i></i> Personal research space</p>
+    <h1 id="name">RUOBIN <br>SUN<span class="name-stop" aria-hidden="true">.</span></h1>
+    <p class="identity"><span class="rule"></span><span id="identity">{% assign first_topic = site.data.research | first %}{{ first_topic.name }}</span></p>
+    <p class="hero-school">Undergraduate at Shanghai Jiao Tong University</p>
+  </div>
+  <div class="hero-floor">
+    <a class="explore" href="#research"><span aria-hidden="true">↓</span> Explore research</a>
+    <div class="figure-controls"><span class="figure-caption">Fig. 01 &nbsp;/&nbsp; (2, 3) Torus knot</span><button id="motion" aria-pressed="false" aria-label="Pause motion" hidden><span aria-hidden="true">Ⅱ</span></button></div>
+  </div>
+</section>

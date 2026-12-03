@@ -4,20 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ruobin Sun, an undergraduate at Shanghai Jiao Tong University exploring AI for Engineering, machine learning, and scientific computing.">
+  <meta name="theme-color" content="#080D16">
   <title>{{ page.title | escape }}</title>
-  <link rel="canonical" href="https://ruobin-sun.github.io/">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/scene.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/interface.js' | relative_url }}"></script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="shell" aria-label="Main navigation">
-      <a href="#research-interests">Research</a>
-      <a href="#currently-learning">Learning</a>
-      <a href="#featured-projects">Projects</a>
-      <a class="github" href="https://github.com/Ruobin-Sun">GitHub</a>
-    </nav>
-  </header>
-  <main id="main" class="shell">
+  <a class="skip" href="#research">Skip introduction</a>
+  {% include navigation.html %}
+  <main>
+    {% include hero.html %}
     {{ content }}
   </main>
 </body>

@@ -1,0 +1,12 @@
+- name: AI for Engineering
+  question: How can a model help an engineer choose between two designs?
+  method: Explore how to define an objective, select constraints, and compare a learned model with a numerical baseline.
+- name: Scientific Machine Learning
+  question: Where can a learned approximation complement a numerical solver?
+  method: Compare prediction error across boundary conditions and examine when a physical constraint improves a fit.
+- name: Computational Intelligence
+  question: How can an algorithm search a design space with competing objectives?
+  method: Explore optimization strategies on small, well-defined problems and examine the trade-offs between candidate solutions.
+- name: Data-Driven Modeling
+  question: What can measurements tell us about an engineering system?
+  method: Start with simple regression models, evaluate them on held-out data, and study where their predictions break down.

@@ -1,0 +1,9 @@
+navigation: [About, Research, Projects, Learning, Contact]
+school: Shanghai Jiao Tong University
+institute: Global Institute of Future Technology
+photo:
+introduction: "I’m an undergraduate at Shanghai Jiao Tong University’s Global Institute of Future Technology. I’m building a foundation in mathematics, computer science, and AI to explore how computational methods can help us understand engineering systems."
+contact:
+  - label: GitHub
+    handle: Ruobin-Sun
+    url: https://github.com/Ruobin-Sun

@@ -1,0 +1,5 @@
+<header class="bar">
+  <a class="wordmark" href="#home" aria-label="Ruobin Sun, back to introduction"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28"><path fill="none" stroke="currentColor" stroke-width="2.6" d="m3 21 9-16 7 12H9m7-11 9 16H12"/></svg> RUOBIN SUN</a>
+  <button class="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+  <nav id="navigation" aria-label="Primary">{% for item in site.data.profile.navigation %}<a href="#{{ item | downcase }}">{{ item }}</a>{% endfor %}</nav>
+</header>

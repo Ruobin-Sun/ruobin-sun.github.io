@@ -1,0 +1,8 @@
+- title: Digital Research Space
+  category: Web development
+  description: "The academic website you’re exploring. A procedural surface brings particles and geometry together, with a structured archive for my research interests and learning notes."
+  technologies: [Canvas 2D, JavaScript, Jekyll]
+  image: /assets/computational-banner.svg
+  alt: A computational graph alongside a sampled wireframe surface
+  repository: https://github.com/Ruobin-Sun/ruobin-sun.github.io
+  demo: "https://ruobin-sun.github.io/#home"

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ruobin-Sun | AI for Engineering
+title: Ruobin Sun | AI for Engineering
 ---
 
-# Ruobin-Sun
+# Ruobin Sun
 
 **Undergraduate Student &#124; Exploring AI for Engineering, Machine Learning, and Scientific Computing**
 

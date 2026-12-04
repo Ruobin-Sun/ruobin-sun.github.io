@@ -7,7 +7,16 @@
   <meta name="theme-color" content="#080D16">
   <title>{{ page.title | escape }}</title>
   <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <script>
+    if (!location.hash && !scrollY && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        'animate' in Element.prototype && 'IntersectionObserver' in window) {
+      document.documentElement.dataset.intro = 'ready';
+      setTimeout(() => { delete document.documentElement.dataset.intro; }, 900);
+    }
+  </script>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/motion.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/choreography.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/scene.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/interface.js' | relative_url }}"></script>
 </head>

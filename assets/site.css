@@ -129,8 +129,6 @@ dd {margin: .4rem 0 0}
 }
 @media (prefers-reduced-motion: no-preference) {
   nav a {transition: color .2s, border-color .2s}
-  .about {animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 95%}
-  @keyframes arrive {from {border-top-color: transparent} to {border-top-color: var(--line)}}
 }
 @media (prefers-reduced-motion: reduce) {
   #identity {transition: none}

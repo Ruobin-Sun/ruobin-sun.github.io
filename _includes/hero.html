@@ -1,8 +1,9 @@
 <section class="hero" id="home" aria-labelledby="name">
+  <div class="opening-curtain" aria-hidden="true"></div>
   <div class="hero-art" aria-hidden="true"><canvas id="scene"></canvas></div>
   <div class="hero-type">
     <p class="eyebrow"><i></i> Personal research space</p>
-    <h1 id="name">RUOBIN <br>SUN<span class="name-stop" aria-hidden="true">.</span></h1>
+    <h1 id="name"><span class="motion-mask"><span class="motion-glyph">RUOBIN</span></span> <br><span class="motion-mask"><span class="motion-glyph">SUN<span class="name-stop" aria-hidden="true">.</span></span></span></h1>
     <p class="identity"><span class="rule"></span><span id="identity">{% assign first_topic = site.data.research | first %}{{ first_topic.name }}</span></p>
     <p class="hero-school">Undergraduate at Shanghai Jiao Tong University</p>
   </div>

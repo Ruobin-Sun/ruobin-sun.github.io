@@ -1,3 +1,3 @@
 {% if site.data.publications.size > 0 %}<section class="section"><div class="wrap"><h2>Publications</h2>
-{% for paper in site.data.publications %}<article><h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3><p>{{ paper.authors }} · {{ paper.venue }} · {{ paper.year }}</p></article>{% endfor %}
+{% for paper in site.data.publications %}<article data-motion-item><h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3><p>{{ paper.authors }} · {{ paper.venue }} · {{ paper.year }}</p></article>{% endfor %}
 </div></section>{% endif %}

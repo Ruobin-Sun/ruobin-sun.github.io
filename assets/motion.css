@@ -1,0 +1,31 @@
+.opening-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: #0c1422;
+  border-bottom: 1px solid #4773aa;
+}
+.motion-mask {
+  display: block;
+  clip-path: inset(-.11em -.17em -.15em);
+}
+h1 .motion-mask {
+  display: inline-block;
+  vertical-align: top;
+}
+.motion-glyph { display: block; transform-origin: left bottom; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="ready"] .opening-curtain { transform: scaleY(1); }
+  [data-intro="ready"] .hero .motion-glyph { transform: translateY(130%) scale(.9, .86); }
+  [data-intro="ready"] .hero-art { clip-path: inset(0 100% 0 0); }
+  [data-intro="ready"] .hero-type > p,
+  [data-intro="ready"] .hero-floor,
+  [data-intro="ready"] .bar { opacity: 0; }
+  .motion-waiting .motion-glyph { transform: translateY(128%) scale(.96, .86); }
+  [data-motion-item].motion-waiting { clip-path: inset(100% 0 0 0); }
+  [data-motion-item="image"].motion-waiting { clip-path: inset(0 100% 0 0); }
+}

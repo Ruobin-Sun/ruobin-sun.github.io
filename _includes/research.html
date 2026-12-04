@@ -1,8 +1,8 @@
 <section class="section archive" id="research" aria-labelledby="research-heading">
   <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">01 / Research archive</p><h2 id="research-heading">Research interests</h2></div><p>Questions I want to explore at the intersection of machine learning and engineering.</p></div>
+    <div class="section-head"><div><p class="eyebrow">01 / Research archive</p><h2 id="research-heading">Research interests</h2></div><p data-motion-item>Questions I want to explore at the intersection of machine learning and engineering.</p></div>
     <div class="topics">{% for topic in site.data.research %}
-      <details class="topic" {% if forloop.first %}open{% endif %}>
+      <details class="topic" data-motion-item {% if forloop.first %}open{% endif %}>
         <summary><span class="index">{{ forloop.index | prepend: '0' }}</span><span class="topic-name">{{ topic.name }}</span><span class="toggle" aria-hidden="true"></span></summary>
         <div class="topic-body"><h3>{{ topic.question }}</h3><p>{{ topic.method }}</p></div>
       </details>{% endfor %}</div>

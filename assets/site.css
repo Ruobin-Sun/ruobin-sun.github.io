@@ -31,16 +31,26 @@ nav {display: flex; gap: clamp(.75rem, 2.3vw, 2.6rem)}
 nav a, .menu {display: inline-flex; align-items: center; min-height: 44px; color: #bdc9d9; font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid transparent}
 nav a:hover, nav a[aria-current] {color: var(--ice); border-color: var(--blue)}
 .menu {background: transparent; border: 0}
-.hero {isolation: isolate; position: relative; min-height: 36rem; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 72% 44%, #10203a 0%, var(--space) 59%)}
-.hero::before {content: ""; position: absolute; left: 71%; top: 46%; width: min(68vw,115vh); aspect-ratio: 4 / 3; transform: translate(-50%,-50%); z-index: -2; background: url("sculpture.svg") no-repeat center / contain}
-.hero[data-rendered="true"]::before {visibility: hidden}
-#scene {position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none}
+.hero {isolation: isolate; position: relative; min-height: 36rem; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 73% 47%, #10203b 0%, var(--space) 57%)}
+.hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 49%;
+  right: var(--gutter);
+  width: min(54%, 55rem);
+  aspect-ratio: 760 / 510;
+  transform: translateY(-50%);
+  background: url("sculpture.svg") no-repeat center / contain;
+  pointer-events: none;
+}
+.hero[data-rendered="true"] .hero-art {background-image: none}
+#scene {display: block; width: 100%; height: 100%; position: absolute; inset: 0}
 .hero-type {position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; transform: translateY(-45%); width: fit-content; max-width: calc(100% - 2 * var(--gutter))}
 .eyebrow, .meta {margin: 0 0 1.2rem; color: var(--ice); text-transform: uppercase; letter-spacing: .14em; font-size: .79rem; font-weight: 500}
 .eyebrow i {display: inline-block; width: 1.8rem; height: 2px; margin: 0 .55rem .22em 0; background: var(--blue)}
 h1,h2,h3,p {margin-top: 0}
 h1,h2,h3 {font-family: var(--display)}
-h1 {font-size: clamp(5rem, 8.85vw, 10rem); font-weight: 730; line-height: .85; letter-spacing: -.078em; margin: 1.7rem 0}
+h1 {font-size: clamp(4.45rem, 8.1vw, 9rem); font-weight: 730; line-height: .85; letter-spacing: -.069em; margin: 1.5rem 0}
 .identity {display: flex; align-items: center; gap: .75rem; margin: 1.9rem 0 .35rem; font-size: clamp(1.15rem,2vw,1.7rem); font-weight: 530; letter-spacing: -.02em}
 .rule {width: 1.75rem; height: 1px; background: var(--blue)}
 #identity {transition: opacity .3s, transform .3s, letter-spacing .3s}
@@ -97,7 +107,7 @@ dd {margin: .4rem 0 0}
   .enhanced nav:not(.open) {display: none}
   .enhanced nav.open {display: grid; border-top: 1px solid var(--line); padding: .5rem 0}
   .hero {min-height: 42rem}
-  .hero::before {left: 57%; top: 36%; width: 98vw}
+  .hero-art {top: 37%; right: 4%; width: 92%;}
   .hero-type {top: auto; transform: none; bottom: 5.6rem}
   h1 {font-size: clamp(3.65rem,13.2vw,6rem); line-height: .96; margin: .7rem 0}
   h1 br {display: none}

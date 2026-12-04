@@ -1,7 +1,12 @@
 <section class="section projects" id="projects" aria-labelledby="projects-heading"><div class="wrap">
   <p class="eyebrow">02 / Project collection</p><h2 id="projects-heading">Selected projects</h2>
   {% for project in site.data.projects %}<article class="project">
-    <div class="project-art" data-motion-item="image"><img loading="lazy" src="{{ project.image | relative_url }}" alt="{{ project.alt }}" width="1080" height="232"></div>
+    <div class="project-art" data-motion-item="image">
+      <div class="project-visual" data-motion-media{% if project.animated_preview %} data-project-animation{% endif %}>
+        <img loading="lazy" src="{{ project.image | relative_url }}" alt="{{ project.alt }}" width="1080" height="232">
+        {% if project.animated_preview %}<canvas aria-hidden="true"></canvas>{% endif %}
+      </div>
+    </div>
     <div class="project-copy" data-motion-item><p class="meta">{{ project.category }}</p><h3>{{ project.title }}</h3><p>{{ project.description }}</p><p class="technologies">{{ project.technologies | join: ' · ' }}</p><div class="links"><a href="{{ project.repository }}">View source</a>{% if project.demo %}<a href="{{ project.demo }}">Live site</a>{% endif %}</div></div>
   </article>{% endfor %}
 </div></section>

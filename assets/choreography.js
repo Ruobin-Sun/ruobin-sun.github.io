@@ -58,7 +58,8 @@ function choreograph() {
       {clipPath: 'polygon(0 0, 0 0, -14% 100%, 0 100%)'},
       {clipPath: 'polygon(0 0, 114% 0, 100% 100%, 0 100%)'}
     ], intro ? 1380 : 1060, delay, wipe, intro);
-    play(frame.querySelector('img, canvas'),
+    const media = frame.querySelector('[data-motion-media]') ?? frame.querySelector('img, canvas');
+    play(media,
       [{transform: 'translateX(5%) scale(1.1)'}, {transform: 'none'}],
       intro ? 1570 : 1280, delay, rise, intro);
   }

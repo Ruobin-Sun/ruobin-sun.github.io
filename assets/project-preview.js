@@ -1,12 +1,17 @@
 const WIDTH = 1080;
 const HEIGHT = 232;
-const NODES = [
-  [69, 115], [126, 76], [130, 158], [191, 98],
-  [248, 64], [187, 179], [252, 149], [300, 116]
+// Schematic Aries figure, from Bharani through Hamal and Sheratan to Mesarthim.
+const ARIES = [
+  [61, 64, 4],
+  [214, 108, 6],
+  [259, 143, 4.6],
+  [265, 165, 3.7]
 ];
-const CONNECTIONS = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 5],
-  [3, 4], [3, 5], [3, 6], [4, 7], [5, 6], [6, 7]];
-const SIGNAL_ROUTE = [NODES[0], NODES[1], NODES[3], NODES[6], NODES[7], [355, 116], [386, 139], [428, 139]];
+const TRACK = ARIES.slice(1).map(([x, y], index) => {
+  const [fromX, fromY] = ARIES[index];
+  return {x: fromX, y: fromY, dx: x - fromX, dy: y - fromY, length: Math.hypot(x - fromX, y - fromY)};
+});
+const TRACK_LENGTH = TRACK.reduce((total, segment) => total + segment.length, 0);
 const ROWS = 9;
 const COLUMNS = 29;
 
@@ -38,7 +43,7 @@ function mountPreview(visual, canvas, ctx) {
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
     drawGuides(ctx);
-    drawNetwork(ctx, elapsed);
+    drawAries(ctx, elapsed);
     drawSurface(ctx, grid, elapsed);
     visual.dataset.rendered = 'true';
   }
@@ -133,44 +138,44 @@ function dot(ctx, x, y, radius, color) {
   ctx.fill();
 }
 
-function drawNetwork(ctx, time) {
+function drawAries(ctx, time) {
   ctx.beginPath();
-  for (const [from, to] of CONNECTIONS) {
-    ctx.moveTo(...NODES[from]);
-    ctx.lineTo(...NODES[to]);
+  ctx.moveTo(ARIES[0][0], ARIES[0][1]);
+  for (const {x, y, dx, dy} of TRACK) ctx.lineTo(x + dx, y + dy);
+  ctx.strokeStyle = 'rgba(163,192,254,.76)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  ctx.fillStyle = '#9fb6e5';
+  ctx.font = '16px monospace';
+  ctx.fillText('A R I E S', 61, 177);
+
+  for (const [x, y, radius] of ARIES) {
+    dot(ctx, x, y, radius + 3.6, 'rgba(125,182,255,.17)');
+    dot(ctx, x, y, radius, '#e3efff');
   }
-  ctx.strokeStyle = 'rgba(147,171,239,.5)';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
 
-  ctx.save();
-  ctx.setLineDash([4, 6]);
+  const [hamalX, hamalY] = ARIES[1];
+  const pulse = (time / 3.8) % 1;
   ctx.beginPath();
-  ctx.moveTo(...NODES[7]);
-  ctx.lineTo(355, 116);
-  ctx.lineTo(386, 139);
-  ctx.lineTo(428, 139);
-  ctx.stroke();
-  ctx.restore();
-
-  for (const [x, y] of NODES) dot(ctx, x, y, 3.6, '#a7bcf7');
-  dot(ctx, ...NODES[3], 5, '#e4edff');
-
-  const pulse = (time / 3.6) % 1;
-  ctx.beginPath();
-  ctx.arc(...NODES[3], 8 + 10 * pulse, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(138,203,255,' + (0.56 * (1 - pulse)) + ')';
+  ctx.arc(hamalX, hamalY, 8 + 11 * pulse, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(138,203,255,' + (0.44 * (1 - pulse)) + ')';
   ctx.stroke();
 
-  for (let i = 0; i < 7; i++) {
-    const step = ((time * 1.15 - i * 0.075) % 7 + 7) % 7;
-    const index = Math.floor(step);
-    const fraction = step - index;
-    const [x, y] = SIGNAL_ROUTE[index];
-    const [nextX, nextY] = SIGNAL_ROUTE[index + 1];
-    const light = 1 - i / 7;
-    dot(ctx, x + (nextX - x) * fraction, y + (nextY - y) * fraction,
-      1.6 + 3.2 * light, 'rgba(174,229,255,' + (0.84 * light) + ')');
+  const signal = (time * 48) % (TRACK_LENGTH + 44);
+  for (let i = 5; i >= 0; i--) {
+    let distance = signal - i * 3.4;
+    if (distance < 0 || distance >= TRACK_LENGTH) continue;
+    for (const segment of TRACK) {
+      if (distance < segment.length) {
+        const progress = distance / segment.length;
+        const light = 1 - i / 6;
+        dot(ctx, segment.x + segment.dx * progress, segment.y + segment.dy * progress,
+          1.6 + 3 * light, 'rgba(174,229,255,' + (0.85 * light) + ')');
+        break;
+      }
+      distance -= segment.length;
+    }
   }
 }
 

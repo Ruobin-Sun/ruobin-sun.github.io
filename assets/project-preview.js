@@ -146,10 +146,6 @@ function drawAries(ctx, time) {
   ctx.lineWidth = 1.6;
   ctx.stroke();
 
-  ctx.fillStyle = '#9fb6e5';
-  ctx.font = '16px monospace';
-  ctx.fillText('A R I E S', 61, 177);
-
   for (const [x, y, radius] of ARIES) {
     dot(ctx, x, y, radius + 3.6, 'rgba(125,182,255,.17)');
     dot(ctx, x, y, radius, '#e3efff');

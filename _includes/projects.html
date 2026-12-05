@@ -3,7 +3,7 @@
   {% for project in site.data.projects %}<article class="project">
     <div class="project-art" data-motion-item="image">
       <div class="project-visual" data-motion-media{% if project.animated_preview %} data-project-animation{% endif %}>
-        <img loading="lazy" src="{{ project.image | relative_url }}" alt="{{ project.alt }}" width="1080" height="232">
+        <img loading="lazy" src="{{ project.image | relative_url }}{% if project.animated_preview and site.github.build_revision %}?v={{ site.github.build_revision | slice: 0, 12 }}{% endif %}" alt="{{ project.alt }}" width="1080" height="232">
         {% if project.animated_preview %}<canvas aria-hidden="true"></canvas>{% endif %}
       </div>
     </div>
